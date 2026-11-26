@@ -12,7 +12,7 @@ This file documents every `cb` subcommand: synopsis, flags, behavior, exit codes
 | [`cb mcp`](#cb-mcp) | Run one or more MCP servers in isolation (provider, payer, care-management). |
 | [`cb experiment`](#cb-experiment) | Single-config experiment lifecycle: `run`, `rejudge`, `status`. |
 | [`cb data`](#cb-data) | Dataset operations: `verify`, `download`. |
-| [`cb submission`](#cb-submission) | Leaderboard submission lifecycle: `validate`, `run`, `status`, `package`. |
+| [`cb submission`](#cb-submission) | Leaderboard submission lifecycle: `validate`, `run`, `status`, `prepare`. |
 | [`cb docker`](#cb-docker) | Build the trusted runtime and clean agent images. |
 
 Exit-code convention used throughout:

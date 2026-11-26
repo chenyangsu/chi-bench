@@ -169,7 +169,7 @@ chi-Bench is also published to the [Harbor hub](https://hub.harborframework.com/
 
 New isolation code applies to rebuilt source-runner images and newly exported task packages. Existing Hub archives retain their released build definitions; updating this checkout does not replace them. See [Hub export and verification](docs/harbor-hub.md) before using an archive for isolated evaluation.
 
-> **The 23 provider↔payer E2E tasks are *not* on the Harbor hub.** The E2E arena needs the two-agent `dual-pa-e2e` harness (provider phase → relay → payer phase), which a stock single-agent `harbor run` can't drive. Run E2E from this repo / the [HF dataset](https://huggingface.co/datasets/actava/chi-bench) with the `cb` CLI: `cb experiment run --dataset data/prior_auth_e2e/tasks/<id> --agent dual-pa-e2e --provider-model … --payer-model …` (see [`configs/experiments/table2_e2e_arena.yaml`](configs/experiments/table2_e2e_arena.yaml)).
+> **The 23 provider↔payer E2E tasks are *not* on the Harbor hub.** The E2E arena needs the two-agent `dual-pa-e2e` harness (provider phase → relay → payer phase), which a stock single-agent `harbor run` can't drive. Run E2E from this repo / the [HF dataset](https://huggingface.co/datasets/actava/chi-bench) with the `cb` CLI. `cb experiment run` has no per-role model flags, so put the roles in a flat config and run `cb experiment run -f <config.yaml>`, where the config sets `dataset: data/prior_auth_e2e/tasks/<id>`, `agent: dual-pa-e2e`, `provider_agent`, `provider_model`, `payer_agent` and `payer_model` (see [`configs/experiments/table2_e2e_arena.yaml`](configs/experiments/table2_e2e_arena.yaml)).
 
 E2E uses `workflow_v2`: Provider hands off a truthful packet and Payer reviews
 that actual packet, with separate role contexts. The current verifier rejects
@@ -195,7 +195,7 @@ Each trial's `verifier/` directory has three files: `reward.json` (the single bi
 `scorecard.json` carries two reward axes: **`binary_reward`** (strict — `1.0` only when every non-N/A check passes; this is what the leaderboard publishes) and **`fractional_reward = passed_checks / total_checks`** (partial credit for diagnostics; never published). A `0.0 / 0.91` split means a near-miss. Checks are grouped under `stages` (`md_review`, `outcome`, `cross_stage`, `intake`, `nurse_review`, `p2p`, `appeal`, `provider_*`, `cm_*`, `e2e_consistency`); `failed_checks` lists what broke.
 
 > [!TIP]
-> Field-by-field walkthrough — including check-name namespaces, the `judge.*` LLM rubric format, three check states, the Care Management two-axis schema, a worked example, and `cb verifier rejudge` — lives at **[actava.ai/benchmarks/docs/scorecard](https://actava.ai/benchmarks/docs/scorecard)**.
+> Field-by-field walkthrough — including check-name namespaces, the `judge.*` LLM rubric format, three check states, the Care Management two-axis schema, a worked example, and `cb experiment rejudge` — lives at **[actava.ai/benchmarks/docs/scorecard](https://actava.ai/benchmarks/docs/scorecard)**.
 
 If you see a scorecard, you're ready to [submit your agent](#submit-your-agent) or [reproduce the paper](#reproduce-paper-tables).
 
